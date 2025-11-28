@@ -1,0 +1,279 @@
+:root {
+    --bg-dark: #121212;
+    --surface-dark: #1E1E1E;
+    --primary-text-dark: #FFFFFF;
+    --secondary-text-dark: #B3B3B3;
+    --accent-glow: #00AFFF;
+
+    --bg-light: #FFFFFF;
+    --surface-light: #F5F5F5;
+    --primary-text-light: #000000;
+    --secondary-text-light: #5F5F5F;
+}
+
+body {
+    font-family: ''Roboto'', sans-serif;
+    margin: 0;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.dark-mode {
+    background-color: var(--bg-dark);
+    color: var(--primary-text-dark);
+}
+
+.light-mode {
+    background-color: var(--bg-light);
+    color: var(--primary-text-light);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Theme Switcher */
+.theme-switcher {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    cursor: pointer;
+    font-size: 1.5rem;
+    z-index: 1000;
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+}
+
+#bg-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: -2;
+    transform: translateX(-50%) translateY(-50%);
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: -1;
+}
+
+.dark-mode .hero-overlay {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.light-mode .hero-overlay {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.hero-content img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 3px solid var(--accent-glow);
+    box-shadow: 0 0 15px var(--accent-glow);
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin: 10px 0;
+}
+
+/* Navigation */
+nav {
+    background-color: var(--surface-dark);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+.dark-mode nav {
+    background-color: var(--surface-dark);
+}
+
+.light-mode nav {
+    background-color: var(--surface-light);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    color: var(--secondary-text-dark);
+    text-decoration: none;
+    padding: 10px 20px;
+    transition: color 0.3s, border-bottom 0.3s;
+    border-bottom: 2px solid transparent;
+}
+
+.light-mode nav ul li a {
+    color: var(--secondary-text-light);
+}
+
+nav ul li a:hover, nav ul li a.active {
+    color: var(--accent-glow);
+    border-bottom: 2px solid var(--accent-glow);
+}
+
+/* Section styles */
+.section {
+    padding: 60px 20px;
+    border-bottom: 1px solid var(--surface-dark);
+}
+
+.light-mode .section {
+     border-bottom: 1px solid #e0e0e0;
+}
+
+.section h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    color: var(--accent-glow);
+}
+
+/* Grid Layout for Karya, Prestasi, Artikel */
+.grid-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.grid-item {
+    background-color: var(--surface-dark);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s;
+}
+
+.light-mode .grid-item {
+    background-color: var(--surface-light);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+
+
+.grid-item img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.grid-item-content {
+    padding: 15px;
+}
+
+.grid-item-content h3 {
+    margin-top: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+    nav ul {
+        flex-wrap: wrap;
+    }
+}
+
+/* YouTube Background */
+.youtube-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.youtube-background iframe {
+    width: 100vw;
+    height: 56.25vw; /* 16:9 aspect ratio */
+    min-height: 100vh;
+    min-width: 177.77vh; /* 16:9 aspect ratio */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Particles Background */
+#tsparticles {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: -3; /* Behind everything */
+}
+
+
+
+/* Social Links in Hero */
+.social-links {
+    margin-top: 20px;
+}
+.social-links a {
+    color: #fff;
+    text-decoration: none;
+    border: 1px solid var(--accent-glow);
+    padding: 8px 15px;
+    border-radius: 20px;
+    margin: 0 5px;
+    transition: background-color 0.2s, color 0.2s;
+}
+.social-links a:hover {
+    background-color: var(--accent-glow);
+    color: #fff;
+}
+
+/* Contact Info Section */
+.contact-info {
+    text-align: center;
+    font-size: 1.1rem;
+}
+.contact-info p {
+    margin: 10px 0;
+}
+
+/* Clickable Grid Item */
+.grid-item-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: transform 0.3s;
+}
+
+.grid-item-link:hover {
+    transform: translateY(-5px);
+}
+
+

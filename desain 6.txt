@@ -1,0 +1,138 @@
+🧱 Struktur Umum Website CV – Tema YouTube Modern
+🎨 Tampilan Umum
+Elemen	Deskripsi
+Tema	Seperti YouTube Dark Mode: latar hitam/abu tua, teks putih/abu muda, dengan aksen neon atau glow
+Font	Gunakan Roboto, Inter, atau Poppins
+Layout	Grid seperti thumbnail YouTube, cocok untuk bagian Karya, Artikel, Prestasi
+Navigasi	Horizontal di bawah hero section
+Dark/Light Mode	Switcher toggle di kanan atas, disimpan di localStorage
+Responsive	Desain harus mobile-friendly
+🔝 1. Hero Section (Video Background)
+Elemen	Deskripsi
+Posisi	Paling atas halaman
+Fitur	Video background autoplay + muted + looping (tanpa suara)
+Konten	Teks profil + deskripsi + link sosial media tampil di atas video
+Sumber Video	Bisa upload file lokal (.mp4) atau embed YouTube
+Fallback	Jika video gagal dimuat, tampilkan gambar statis default
+Overlay	Efek transparan hitam agar teks tetap terbaca
+Admin Control	Upload / atur video dari halaman admin
+Tema Adaptif	Overlay dan teks berubah warna sesuai tema terang/gelap
+💾 Tabel Database: video_background
+Kolom	Tipe	Keterangan
+id	INT	Primary Key
+video_type	ENUM(local, youtube)	Jenis video
+video_path	TEXT	File path atau YouTube embed URL
+is_active	BOOLEAN	Status aktif
+📄 Navigasi & Konten Utama CV
+2. Identitas
+
+Foto profil
+
+Nama lengkap
+
+Deskripsi diri
+
+Kontak (email, telepon, alamat, sosial media)
+
+3. Pendidikan
+
+Card vertikal per jenjang (seperti daftar playlist)
+
+Info: Nama institusi, jurusan, tahun, lokasi
+
+4. Pengalaman
+
+Ditampilkan sebagai timeline atau list
+
+Info: Posisi, perusahaan, tahun, deskripsi tugas
+
+5. Karya (Portofolio)
+
+Grid thumbnail ala YouTube
+
+Tiap item: Gambar preview, Judul, Deskripsi singkat, Tanggal
+
+Bisa diklik untuk lihat detail atau diarahkan ke link eksternal
+
+6. Skill Application
+
+Ikon + nama skill
+
+Level (basic, intermediate, advanced) ditampilkan sebagai badge atau progress bar
+
+7. Prestasi
+
+Grid mirip karya
+
+Judul, penyelenggara, tahun, deskripsi
+
+8. Artikel
+
+Grid thumbnail seperti video YouTube
+
+Judul, ringkasan, tanggal
+
+Bisa diklik untuk membaca artikel lengkap
+
+⚙️ Halaman Admin (Backend Panel)
+📍 Akses: /admin/
+
+Login (username + password, hashing bcrypt)
+
+Sidebar menu:
+
+Identitas
+
+Pendidikan
+
+Pengalaman
+
+Karya
+
+Skill
+
+Prestasi
+
+Artikel
+
+🎞️ Video Background
+
+📁 Admin → Video Background
+
+Upload video lokal .mp4
+
+Atau masukkan link YouTube (embed)
+
+Preview langsung
+
+Aktifkan/Nonaktifkan
+
+Bisa ganti overlay warna
+
+🧮 Struktur Database (cv6)
+Tabel	Kolom Penting
+identitas	nama, foto, email, deskripsi, dll
+pendidikan	jenjang, instansi, tahun_masuk, tahun_lulus
+pengalaman	posisi, instansi, tahun, deskripsi
+karya	judul, gambar, deskripsi, link, tanggal
+skill	nama_skill, level
+prestasi	judul, penyelenggara, tahun, deskripsi
+artikel	judul, isi, gambar, tanggal
+admin	username, password_hash
+video_background	video_type, video_path, is_active
+🖼️ Contoh Struktur Visual Website
+[🔴 Hero Section - Video Background]
+   [Foto Profil]  Nama Lengkap
+   [Deskripsi Diri]  [Link Sosial Media]
+--------------------------------------------------
+[Tab Navigasi: Identitas | Pendidikan | Pengalaman | Karya | Skill | Prestasi | Artikel]
+--------------------------------------------------
+[Bagian Karya / Artikel ditampilkan dengan grid seperti YouTube Thumbnail]
+--------------------------------------------------
+[Footer: Kontak, Hak Cipta, Tema Toggle 🔆]
+
+🌙🔆 Fitur Tema Gelap & Terang
+Fitur	Deskripsi
+Tombol switch	Diletakkan di pojok kanan atas
+Simpan preferensi	Menggunakan localStorage
+Ubah warna latar, teks, dan efek video overlay secara dinamis	
